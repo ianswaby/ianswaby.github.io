@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ian Swaby | Analytics Portfolio</title>
+<script>document.documentElement.classList.add('js');</script>
+<meta name="description" content="Ian Swaby, MSBA student building demand forecasting models for the hospitality industry.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --soft: #f6f6f7;
+    --ink: #23272e;
+    --muted: #5d636d;
+    --line: #e4e6ea;
+    --accent: #c43d2b;
+    --accent-dark: #a83020;
+    --accent-soft: #fdeceb;
+    --charcoal: #23272e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.95);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.2px; color: var(--ink); }
+  .brand::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--accent); border-radius: 2px; margin-right: 10px; }
+  nav a { margin-left: 22px; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .hero { padding: 80px 0 64px; background: var(--charcoal); color: #ffffff; }
+  .eyebrow { color: #ff9d8a; font-weight: 600; font-size: 0.85rem; letter-spacing: 1.2px; text-transform: uppercase; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 10px 0 16px; }
+  .lead { font-size: 1.15rem; color: #c9ced6; max-width: 640px; margin: 0 0 28px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+    background: var(--accent); color: #fff; margin-right: 10px; margin-bottom: 8px;
+  }
+  .btn:hover { background: var(--accent-dark); text-decoration: none; }
+  .btn.ghost { background: transparent; color: #ffffff; border: 1.5px solid #8a9099; }
+  .btn.ghost:hover { background: rgba(255,255,255,0.08); border-color: #ffffff; text-decoration: none; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.7rem; margin: 0 0 22px; padding-bottom: 10px; border-bottom: 2px solid var(--line); position: relative; }
+  h2::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 56px; height: 2px; background: var(--accent); }
+  h3 { font-size: 1.2rem; margin: 0 0 8px; }
+  p { margin: 0 0 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; padding: 28px; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(20,35,60,0.05); }
+  .tag { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--accent-dark); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; margin-right: 6px; margin-bottom: 6px; }
+  .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+  .table-scroll { overflow-x: auto; margin: 14px 0 20px; }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  figure { margin: 22px 0; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+  ul.clean { padding-left: 20px; margin: 0 0 16px; }
+  ul.clean li { margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .links a { margin-right: 18px; font-weight: 600; font-size: 0.95rem; }
+  .skill-row { margin-bottom: 14px; }
+  .skill-row strong { display: block; margin-bottom: 4px; }
+  footer { padding: 32px 0 40px; color: #c9ced6; font-size: 0.9rem; background: var(--charcoal); }
+  @media (max-width: 600px) { nav a { margin-left: 14px; } .card { padding: 20px; } }
+
+  /* ---------- motion ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 20; }
+  .hero { position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -180px;
+    background: radial-gradient(circle, rgba(196,61,43,0.35), rgba(196,61,43,0) 65%);
+    animation: drift 14s ease-in-out infinite alternate; pointer-events: none;
+  }
+  .hero .wrap { position: relative; }
+  @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-60px, 50px) scale(1.15); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .hero .eyebrow, .hero h1, .hero .lead, .hero .cta, .hero .stats { animation: fadeUp 0.8s ease both; }
+  .hero h1 { animation-delay: 0.12s; }
+  .hero .lead { animation-delay: 0.24s; }
+  .hero .cta { animation-delay: 0.36s; }
+  .hero .stats { animation-delay: 0.5s; }
+
+  .stats { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 40px; }
+  .stat { border-left: 3px solid var(--accent); padding-left: 14px; }
+  .stat .num { display: block; font-size: 2rem; font-weight: 700; line-height: 1.1; color: #ffffff; font-variant-numeric: tabular-nums; }
+  .stat .label { font-size: 0.85rem; color: #c9ced6; }
+
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .js .reveal.visible { opacity: 1; transform: none; }
+  .js figure.reveal img { transform: scale(0.985); transition: transform 0.8s ease; }
+  .js figure.reveal.visible img { transform: scale(1); }
+
+  .card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(20,35,60,0.12); }
+  .btn { transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .links a { position: relative; }
+  .links a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--accent); transition: width 0.25s ease; }
+  .links a:hover { text-decoration: none; }
+  .links a:hover::after { width: 100%; }
+  nav a { position: relative; transition: color 0.2s ease; }
+  nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+  nav a:hover::after, nav a.active::after { transform: scaleX(1); }
+  nav a.active { color: var(--accent); }
+  tbody tr { transition: background 0.2s ease; }
+  tbody tr:hover { background: var(--soft); }
+  .tag { transition: transform 0.2s ease; }
+  .tag:hover { transform: translateY(-2px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero::before { animation: none; }
+    .hero .eyebrow, .hero h1, .hero .lead, .hero .cta, .hero .stats { animation: none; }
+    .js .reveal, .js figure.reveal img { opacity: 1; transform: none; transition: none; }
+    .card, .btn, .tag, .links a::after, nav a::after { transition: none; }
+    .card:hover, .btn:hover, .tag:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <span class="brand">Ian Swaby</span>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#showcases">Showcases</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Analytics Portfolio</div>
+    <h1>Demand forecasting for the hospitality industry</h1>
+    <p class="lead">MSBA student at Franklin University, building forecasting models with a background in luxury hotel operations.</p>
+    <div class="cta">
+      <a class="btn" href="#showcases">See my capstone</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num" data-count="179">179</span><span class="label">communes modeled</span></div>
+      <div class="stat"><span class="num" data-count="165">165</span><span class="label">months of data</span></div>
+      <div class="stat"><span class="num" data-count="3">3</span><span class="label">models compared</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2 class="reveal">About Me</h2>
+    <p class="reveal">I'm Ian, an MSBA student at Franklin University finishing in January 2027, and I'm building demand forecasting models for the hospitality industry. I come from luxury hotel operations, including AGM training at the Lodge at Hocking College and resort work at Old Edwards Inn &amp; Spa in Highlands, NC. That experience taught me that a forecast only matters if someone can act on it, like a revenue manager setting rates or a general manager planning staffing.</p>
+    <p class="reveal">My analytics philosophy is simple: start with the decision, then choose the simplest model that supports it. A seasonal naive baseline a team trusts often beats a complex model nobody understands, so I only use machine learning when it earns its place against that baseline. I care as much about clean data and honest validation as I do about accuracy scores.</p>
+    <p class="reveal">I work mainly in Python, SQL, and Tableau, with a focus on demand forecasting and revenue management. My goal is to join a hospitality or travel organization as a revenue or business analyst, turning operational experience and forecasting skills into better pricing and planning decisions. Longer term, I'd like to consult for boutique hotels and property owners.</p>
+  </section>
+
+  <section id="showcases">
+    <h2 class="reveal">Showcases</h2>
+
+    <div class="card reveal">
+      <h3>Forecasting Swiss Hotel Demand: When Does a Model Beat "Same as Last Year"?</h3>
+      <div class="status">Capstone project, MSBA, Franklin University</div>
+      <div>
+        <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">matplotlib</span><span class="tag">Google Colab</span>
+      </div>
+
+      <h3 style="margin-top:18px;">The problem</h3>
+      <p>Hotels and tourism boards commit to staffing, pricing, and capacity before they know how many guests will arrive. A forecast is only useful if it beats the easy alternative: assuming next month looks like the same month last year. My question was whether more advanced models actually improve on that baseline, and in which markets.</p>
+
+      <h3>The data journey</h3>
+      <p>I used Swiss Federal Statistical Office data: monthly hotel figures for 186 communes from January 2013 to September 2026, plus a second table of visitors' country of residence. The data looked complete at first, but it wasn't.</p>
+      <ul class="clean">
+        <li>Several communes had long blank stretches ending in January of some year, which looks like municipal mergers.</li>
+        <li>Moutier appeared twice because it changed cantons, so I combined it into one series.</li>
+        <li>I dropped six communes with under eight years of history, kept 179, and filled 80 short gaps by interpolation.</li>
+        <li>I left the 2020 to 2023 pandemic period out of training and checked that the visitor table's totals matched the hotel data.</li>
+      </ul>
+
+      <h3>The solution</h3>
+      <p>I split the data by time (train through September 2024, validate on the next year, test on the final year) and scored every model with WAPE, the forecast error as a percentage of actual demand. Both models predict the change from last year, so they start from the baseline and only add a correction.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Model</th><th class="num">Validation median error</th><th class="num">Test median error</th><th class="num">Communes beating baseline (test)</th></tr></thead>
+        <tbody>
+          <tr><td>Seasonal naive (same month last year)</td><td class="num">9.65%</td><td class="num">9.98%</td><td class="num">n/a</td></tr>
+          <tr><td>Linear regression</td><td class="num">9.31%</td><td class="num">9.90%</td><td class="num">109 of 179</td></tr>
+          <tr><td>XGBoost</td><td class="num">9.22%</td><td class="num">9.54%</td><td class="num">117 of 179</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <figure class="reveal">
+        <img src="model_comparison.png" alt="Bar chart of median forecast error for the seasonal naive baseline, linear regression, and XGBoost in the validation and test years">
+        <figcaption>Median forecast error by model. Lower is better.</figcaption>
+      </figure>
+
+      <h3>What I found</h3>
+      <ul class="clean">
+        <li>The models beat the baseline, but only by a little: about 0.4 points of median error on the test year.</li>
+        <li>They helped small communes and hurt large ones. In the biggest markets, such as Zürich, Bern, and Zermatt, the baseline was off by only about 3% and was hard to beat. This pattern did not hold in the validation year, so I treat it as a lead and not a settled result.</li>
+        <li>Capacity changes explain some misses, such as Horgen, but not the overall pattern.</li>
+        <li>Adding visitors' country of residence did not improve the forecast.</li>
+      </ul>
+      <figure class="reveal">
+        <img src="error_by_commune_size.png" alt="Bar chart of test year forecast error for small, medium, and large communes across three models">
+        <figcaption>Test year error by commune size. The simple baseline is hardest to beat in large markets.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="capacity_vs_demand.png" alt="Two line charts of overnight stays and rooms available over time for the communes Sierre and Horgen">
+        <figcaption>In Horgen, a capacity change shortly before the validation window explains most of the baseline's error. In Sierre, capacity shifts account for part of the long term swings, but not for the recent demand drop.</figcaption>
+      </figure>
+
+      <h3>The impact</h3>
+      <ul class="clean">
+        <li>Keep the seasonal baseline for large, stable markets.</li>
+        <li>Use a model correction for small and medium markets, and monitor it across more years before relying on it.</li>
+        <li>Be realistic about the gain: a 0.4 point improvement is worth it only if the model is cheap to maintain.</li>
+        <li>Feed planned capacity changes into forecasts where hotels know them in advance.</li>
+      </ul>
+      <p><strong>Limits:</strong> one test year, models trained once, and September 2026 is the newest month and may be revised.</p>
+
+      <div class="links">
+        <a href="https://github.com/ianswaby/swiss-hotel-demand-forecasting/blob/main/CAPSTONE%20STORY%20.md">Full Capstone Story</a>
+        <a href="https://github.com/ianswaby/swiss-hotel-demand-forecasting">Code on GitHub</a>
+        <a href="https://github.com/ianswaby/swiss-hotel-demand-forecasting/blob/main/swiss_hotel_models_final.ipynb">Notebook</a>
+      </div>
+      <p style="margin-top:14px;font-size:0.85rem;color:var(--muted);">Data source: Swiss Federal Statistical Office (FSO), open data.</p>
+    </div>
+
+    <div class="card reveal">
+      <h3>Superstore Sales Dashboard and Analysis</h3>
+      <div>
+        <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Tableau</span><span class="tag">Advanced Excel</span>
+      </div>
+      <p style="margin-top:12px;">End to end exploratory data analysis and KPI dashboard on an $8.95M retail sales dataset.</p>
+      <ul class="clean">
+        <li>Revenue trend analysis across four years (2017 to 2020)</li>
+        <li>Regional, segment, and department profitability breakdowns</li>
+        <li>Profit margin analysis by product category</li>
+      </ul>
+      <div class="links"><a href="https://github.com/ianswaby/superstore-sales-analysis">View on GitHub</a></div>
+    </div>
+  </section>
+
+  <section id="resume">
+    <h2 class="reveal">Resume</h2>
+    <div class="grid reveal">
+      <div>
+        <h3>Education</h3>
+        <p><strong>M.S. Business Analytics</strong><br>Franklin University, Columbus, OH<br>Expected January 2027</p>
+        <p><strong>B.Sc. Hospitality and Tourism Management</strong><br>University of Technology, Jamaica<br>2021</p>
+      </div>
+      <div>
+        <h3>Hospitality experience</h3>
+        <p><strong>Front desk and banquet server</strong><br>Old Edwards Inn &amp; Spa, Highlands, NC</p>
+        <p><strong>AGM training</strong><br>The Lodge at Hocking College</p>
+      </div>
+    </div>
+    <h3 style="margin-top:24px;">Skills</h3>
+    <div class="skill-row"><strong>Data analysis</strong>SQL, Python (pandas, scikit-learn, XGBoost), Advanced Excel</div>
+    <div class="skill-row"><strong>Visualization</strong>Tableau, matplotlib, Seaborn</div>
+    <div class="skill-row"><strong>Methods</strong>Regression analysis, forecasting, model validation, data cleaning</div>
+    <div class="skill-row"><strong>Documentation</strong>Business process documentation, requirements gathering, SOP development</div>
+  </section>
+
+  <section id="contact">
+    <h2 class="reveal">Contact</h2>
+    <p>I'm open to Business Analyst, Data Analyst, and Revenue Analyst opportunities in the New York and New Jersey area.</p>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/ian-swaby-208642a5/">LinkedIn</a>
+      <a href="mailto:ianswaby24@gmail.com">ianswaby24@gmail.com</a>
+      <a href="https://github.com/ianswaby">GitHub</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Ian Swaby &middot; Analytics portfolio &middot; Hosted on GitHub Pages</div>
+</footer>
+
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll progress bar
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var h = document.documentElement;
+    var pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  // count up the hero stats
+  if (!reduce) {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var start = null, duration = 1400;
+      el.textContent = '0';
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, 600);
+    });
+  }
+
+  // highlight the nav link for the section in view
+  var links = document.querySelectorAll('nav a');
+  var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140, current = -1;
+    sections.forEach(function (sec, i) { if (sec && sec.offsetTop <= y) current = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>
